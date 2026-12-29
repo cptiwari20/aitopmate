@@ -47,7 +47,7 @@ export default async function PostPage(props: PageProps<"/blog/[slug]">) {
           description: post.description,
           datePublished: post.date,
           author: { "@type": "Organization", name: post.author },
-          publisher: { "@type": "Organization", name: site.name, url: site.url },
+          publisher: { "@type": "Organization", "@id": `${site.url}/#organization`, name: site.name, url: site.url },
           mainEntityOfPage: `${site.url}/blog/${post.slug}`,
           keywords: post.keywords.join(", "),
         }}

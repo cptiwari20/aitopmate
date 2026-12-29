@@ -48,7 +48,7 @@ export default function Home() {
         data={{
           "@context": "https://schema.org",
           "@graph": [
-            { "@type": "Organization", name: site.name, url: site.url, description: site.description },
+            { "@type": "Organization", "@id": `${site.url}/#organization`, name: site.name, url: site.url, description: site.description },
             { "@type": "WebSite", name: site.name, url: site.url },
             {
               "@type": "FAQPage",
