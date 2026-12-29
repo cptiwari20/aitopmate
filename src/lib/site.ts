@@ -1,12 +1,18 @@
 // Single place to edit the brand, numbers and copy that appear across the site.
 // Replace the cohort numbers with your real figures before launch.
 
+// The host redirects topaimate.com to www. Canonicals, the sitemap and schema must name the final
+// address, so the bare domain is corrected here even if the environment variable still has it.
+function canonicalUrl(configured = "https://www.topaimate.com") {
+  return configured.replace(/\/+$/, "").replace(/^https?:\/\/topaimate\.com$/, "https://www.topaimate.com");
+}
+
 export const site = {
   name: "TopAImate",
   tagline: "The invite-only room for people building the AI era.",
   description:
     "TopAImate is an invite-only community for AI founders, engineers, operators, marketers, recruiters and career-changers. Honest conversations about what AI makes possible — and what it puts at risk.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://topaimate.com",
+  url: canonicalUrl(process.env.NEXT_PUBLIC_SITE_URL),
   email: "invites@topaimate.com",
   cohort: {
     name: "Cohort 03",
